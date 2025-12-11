@@ -1,0 +1,392 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>My Portfolio</title>
+<link rel="stylesheet" href="style.css">
+
+<style>
+    /* ===== FIX FOOTER AT BOTTOM & CENTER CONTENT ===== */
+    html, body {
+        height: 100%;
+        margin: 0;
+        display: flex;
+        flex-direction: column;
+    }
+
+    body {
+        flex: 1;
+        background-color: #f5e7c8;
+        font-family: Arial, sans-serif;
+    }
+
+    footer {
+        margin-top: auto;
+        background: #c9b28a;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        padding: 15px 0;
+        font-size: 14px;
+        text-align: center;
+    }
+
+    /* ===== THEME CHANGE TO BEIGE ===== */
+    .navbar {
+        background: #c9b28a !important;
+    }
+
+    .btn {
+        background: #c9b28a !important;
+        color: #000 !important;
+        padding: 10px 20px;
+        border: none;
+        border-radius: 5px;
+        cursor: pointer;
+        text-decoration: none;
+    }
+
+    .btn:hover {
+        background: #b89f6f !important;
+    }
+
+    .about-section, .projects, .contact-bg {
+        background-color: rgba(201,178,138,0.7) !important;
+    }
+
+    /* ===== FADE-IN ANIMATION ===== */
+    .fade {
+        opacity: 0;
+        animation: fadeIn 1.2s ease forwards;
+    }
+
+    @keyframes fadeIn {
+        from { opacity: 0; }
+        to { opacity: 1; }
+    }
+
+    /* ===== GENERAL SECTION STYLING ===== */
+    section {
+        padding: 60px 20px;
+    }
+
+    .hero {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        text-align: center;
+    }
+
+    .hero img.profile-img {
+        width: 150px;
+        height: 150px;
+        border-radius: 50%;
+        margin: 20px 0;
+        object-fit: cover;
+        border: 3px solid #b89f6f;
+    }
+
+    /* ===== NAVBAR STYLING ===== */
+    .navbar {
+        display: flex;
+        justify-content: center;
+        padding: 15px 0;
+    }
+
+    .navbar .nav-links {
+        list-style: none;
+        display: flex;
+        gap: 25px;
+    }
+
+    .navbar .nav-links a {
+        text-decoration: none;
+        color: #000;
+        font-weight: bold;
+    }
+
+    .navbar .nav-links a.active {
+        text-decoration: underline;
+    }
+
+   /* ===== HOME SECTION ===== */
+    .hero {
+        height: 100vh;
+        width: 100%;
+        background-image: url('BR.jpg'); 
+        background-size: cover;
+        background-position: center;
+        background-repeat: no-repeat;
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+        align-items: center;
+        position: relative;
+    }
+
+    /* ===== PROJECTS SECTION ===== */
+    .projects .project-list {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 20px;
+        justify-content: center;
+    }
+
+    .project-card {
+        background: #fff;
+        padding: 20px;
+        border-radius: 10px;
+        flex: 1 1 250px;
+        max-width: 250px;
+		background-align: center
+        text-align: center;
+        box-shadow: 0 2px 6px rgba(0,0,0,0.2);
+    }
+
+    /* ===== CONTACT SECTION CENTERED ===== */
+    .contact-bg {
+        background-color: rgba(201,178,138,0.7);
+        padding: 50px 20px;
+    }
+
+    .contact-container {
+        max-width: 900px;
+        margin: 0 auto;
+        text-align: center;
+    }
+
+    .contact-flex {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        gap: 30px;
+    }
+
+    /* Contact Info Column */
+    .contact-info {
+        text-align: center;
+        font-size: 16px;
+    }
+
+    .contact-info .info-item {
+        margin-bottom: 15px;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        gap: 10px;
+    }
+
+    /* Contact Form Column */
+    .contact-form-container {
+        width: 100%;
+        max-width: 500px;
+    }
+
+    .contact-form {
+        display: flex;
+        flex-direction: column;
+        gap: 15px;
+        align-items: center;
+    }
+
+    .contact-form input,
+    .contact-form textarea {
+        width: 100%;
+        padding: 10px;
+        border: 1px solid #b89f6f;
+        border-radius: 5px;
+        font-size: 14px;
+        text-align: center;
+    }
+
+    .contact-form textarea {
+        resize: vertical;
+        min-height: 120px;
+    }
+
+    .contact-form button {
+        padding: 10px 20px;
+        background-color: #c9b28a;
+        border: none;
+        border-radius: 5px;
+        cursor: pointer;
+        font-weight: bold;
+    }
+
+    .contact-form button:hover {
+        background-color: #b89f6f;
+    }
+
+    /* RESPONSIVE */
+    @media screen and (max-width: 768px){
+        .contact-flex {
+            flex-direction: column;
+        }
+    }
+</style>
+</head>
+<body class="fade">
+
+<header>
+    <nav class="navbar">
+        <ul class="nav-links">
+            <li><a href="javascript:void(0)" onclick="showSection('home')">Home</a></li>
+            <li><a href="javascript:void(0)" onclick="showSection('about')">About</a></li>
+            <li><a href="javascript:void(0)" onclick="showSection('projects')">Projects</a></li>
+            <li><a href="javascript:void(0)" onclick="showSection('contact')">Contact</a></li>
+        </ul>
+    </nav>
+</header>
+
+<section id="home" class="hero fade">
+    <div class="hero-content">
+        <h1>MY PORTFOLIO</h1>
+        <img src="paul cutie.jpg" alt="Profile Picture" class="profile-img">
+        <p>Hello! My name is Raymond Paul Geneza but you can call me Monti. I'm an IT student at OMSC — San Jose Campus. </p>
+        <p>I want to deepen my thoughts about web designing and developing.</p>
+        <p>Explore my work below and learn more about me!</p>
+        <a href="javascript:void(0)" onclick="showSection('projects')" class="btn">View My Work</a>
+    </div>
+</section>
+
+<section id="about" class="about-section fade">
+    <div class="about-card">
+        <h2>About Me</h2>
+        <p>
+<br> Hello! My name is <b>Raymond Paul Geneza</b>, a 23-year-old IT student born on April 26, 2002, in Guam, USA. I grew up in the Philippines under the care of my grandparents, who guided me with love, discipline, and strong values.</br>
+<br> My mother, <b>Paulyne Geneza</b>, was a devoted and hardworking woman who worked as a nurse in the <i>United States</i> to provide for our family. Though she is no longer with us, her sacrifices, strength, and kindness continue to live in my heart. May she rest in peace. I now live in the peaceful and humble community of San Jose, Occidental Mindoro, where I learned the importance of respect, simplicity, and hard work. Today, I proudly study at OMSC – San Jose Campus, where I continue to nurture my passion for technology, web development, and lifelong learning. I believe that every small step I take brings me closer to becoming the best version of myself.</br>
+<br> I am deeply blessed to be raised by my loving and hardworking grandparents, who became both my guardians and my greatest inspiration. Through their sacrifices, guidance, and unconditional love, I learned the true meaning of patience, humility, perseverance, and responsibility. Their dedication shaped my character and motivated me to pursue my dreams with determination and courage. Everything I aspire to become is inspired by their wisdom, support, and the strong foundation they built in my life.</br>
+<br> I enjoy many activities that help me grow creatively and personally, such as driving, singing, biking, photography, and traveling to new places. These experiences allow me to discover new perspectives and appreciate the beauty of both simple and unforgettable moments. I also love exploring food, especially shawarma, french fries, pizza, and milk tea. The beach is my favorite place to relax and reflect, as its calm waves remind me that life continues to move forward no matter what challenges come my way. My love for the colors black and white reflects my personality— clean, simple, calm, and timeless.</br>
+<br> As a student with big dreams, I believe that challenges are opportunities for growth. I value respect, humility, discipline, leadership, and continuous self-improvement. My long-term goal is to become a skilled programmer specializing in web development and software engineering. I want to create digital solutions that help people, solve real-world problems, and inspire others to explore the world of technology. Beyond my passion for IT, I also dream of serving my community as a <b>nurse someday</b>, driven by my desire to give quality healthcare to others and make my hometown a safer place.</br>
+<br> I know that the journey ahead will not always be easy, but I believe in the power of determination, hard work, and faith. Every day, I strive to learn new things, improve my skills, and grow not only as a student but also as a person with purpose. I carry with me the values I learned from my grandparents and the lessons I gained from my hometown. I aim to build a future where my character, dedication, and talents create a positive impact on other people. With hope in my heart and determination in my mind, I continue to move forward, ready to embrace every challenge and opportunity that comes my way.</br>
+        </p>
+    </div>
+</section>
+
+<section id="projects" class="projects fade">
+    <h2>My Projects</h2>
+    <div class="project-list">
+        <div class="project-card">
+            <h3>Short Story Website</h3>
+            <a href="akii.html" class="btn">View Story</a>
+        </div>
+        <div class="project-card">
+            <h3>Recipe Website</h3>
+            <a href="karekare.html" class="btn">View Project</a>
+        </div>
+        <div class="project-card">
+            <h3>Ordered Form Website</h3>
+            <a href="PIZZA.html" class="btn">View Project</a>
+        </div>
+        <div class="project-card">
+            <h3>Convertion Website</h3>
+            <a href="shoesize.html" class="btn">View Project</a>
+        </div>
+        <div class="project-card">
+            <h3>Bicycle Website</h3>
+            <a href="bike geneza.html" class="btn">View Project</a>
+        </div>
+    </div>
+</section>
+
+<section id="contact" class="contact fade">
+    <div class="contact-bg">
+        <div class="contact-container">
+            <h2>Contact Me</h2>
+            <p>I'd love to hear from you! Reach out via the methods below or send me a message directly.</p>
+
+            <div class="contact-flex">
+                <div class="contact-info">
+                    <div class="info-item">
+                        <span style="font-size:24px;">📞</span>
+                        <a href="tel:09622434564">09622434564</a>
+                    </div>
+                    <div class="info-item">
+                        <span style="font-size:24px;">✉️</span>
+                        <a href="mailto:runningdemigod@gmail.com">runningdemigod@gmail.com</a>
+                    </div>
+                    <div class="info-item">
+                        <span style="font-size:24px;">📍</span>
+                        San Jose, Occidental Mindoro, Philippines
+                    </div>
+                </div>
+
+                <div class="contact-form-container">
+                    <h3>Send Me a Message</h3>
+                    <form action="mailto:runningdemigod@gmail.com" method="post" enctype="text/plain" class="contact-form">
+                        <input type="text" name="Name" placeholder="Your Name" required>
+                        <input type="email" name="Email" placeholder="Your Email" required>
+                        <textarea name="Message" placeholder="Your Message" required></textarea>
+                        <button type="submit">Send Message</button>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<footer>
+    <p>&copy; 2025 Raymond Paul <b>"Monti"</b>. All rights reserved.</p>
+</footer>
+
+<script>
+var lastSection = "home";
+
+document.addEventListener('DOMContentLoaded', function () {
+    var hash = window.location.hash.replace("#", "");
+    if(hash && document.getElementById(hash)){
+        showSection(hash, false);
+    } else {
+        showSection("home", false);
+    }
+});
+
+function showSection(section, pushState = true) {
+    var home = document.getElementById("home");
+    var about = document.getElementById("about");
+    var projects = document.getElementById("projects");
+    var contact = document.getElementById("contact");
+
+    home.style.display = "none";
+    about.style.display = "none";
+    projects.style.display = "none";
+    contact.style.display = "none";
+
+    var active = document.getElementById(section);
+    if(section === "home"){
+        active.style.display = "flex";
+    } else {
+        active.style.display = "block";
+    }
+
+    lastSection = section;
+    setActiveLink(section);
+
+    if(pushState){
+        history.pushState({section: section}, "", "#" + section);
+    }
+}
+
+function setActiveLink(section){
+    var links = document.querySelectorAll(".nav-links a");
+    links.forEach(link => {
+        link.classList.remove("active");
+        if(link.getAttribute("onclick").includes(section)){
+            link.classList.add("active");
+        }
+    });
+}
+
+window.addEventListener("popstate", function(event){
+    if(event.state && event.state.section){
+        showSection(event.state.section, false);
+    } else {
+        showSection("home", false);
+    }
+});
+</script>
+
+</body>
+</html>
