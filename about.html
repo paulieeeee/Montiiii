@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>About Me - Portfolio</title>
+<style>
+body {
+    margin: 0;
+    font-family: 'Courier New', sans-serif;
+
+    /* Background image */
+    background-image: url('background grey.jpg');
+    background-size: cover;
+    background-position: center;
+    background-attachment: fixed;
+
+    color: #333;
+    line-height: 1.6;
+}
+
+/* Container with fade-in */
+.container {
+    max-width: 800px;
+    margin: 50px auto;
+    padding: 30px;
+    background-color: rgba(255,255,255,0.8); /* glass effect for readability */
+    border-radius: 12px;
+    border: 2px solid #ddd;
+    opacity: 0;
+    animation: fadeIn 1.5s ease forwards;
+    box-shadow: 0 0 25px rgba(0,0,0,0.1);
+}
+
+/* Headings */
+h2 {
+    color: #222;
+    margin-top: 30px;
+    margin-bottom: 15px;
+    font-size: 28px;
+    border-bottom: 2px solid #bbb;
+    padding-bottom: 5px;
+    opacity: 0;
+    animation: fadeInText 1.5s 0.3s forwards;
+    text-align: center;
+}
+
+/* Profile Image */
+img.profile-pic {
+    width: 125px;
+    height: 125px;
+    border-radius: 50%;
+    display: block;
+    margin: 0 auto 20px auto;
+    border: 2px solid #aaa;
+    transition: transform 0.3s, box-shadow 0.3s;
+    opacity: 0;
+    animation: fadeInText 1.5s 0.6s forwards;
+}
+img.profile-pic:hover {
+    transform: scale(1.1);
+    box-shadow: 0 0 20px #888;
+}
+
+/* Paragraphs */
+p {
+    font-size: 18px;
+    margin-bottom: 15px;
+    opacity: 0;
+    animation: fadeInText 1.5s 0.9s forwards;
+}
+
+/* Contact links */
+a.contact-link {
+    color: #444;
+    text-decoration: none;
+    font-weight: bold;
+    transition: 0.3s;
+}
+a.contact-link:hover {
+    color: #000;
+    text-shadow: 0 0 10px #bbb;
+}
+
+/* Animations */
+@keyframes fadeIn {
+    from { opacity: 0; transform: scale(0.95); }
+    to { opacity: 1; transform: scale(1); }
+}
+@keyframes fadeInText {
+    from { opacity: 0; }
+    to { opacity: 1; }
+}
+</style>
+</head>
+<body>
+
+<div class="container">
+    <h2>Hi There!</h2>
+
+    <img src="paul cutie.jpg" alt="Profile Picture" class="profile-pic">
+
+    <b><p>Hello! My name is <i><u>Raymond Paul Geneza</i></u>, 23 years old. I was born on <b>April 26, 2002</b>, in Guam, USA. I grew up in the Philippines under the care of my grandparents, who guided me with love, discipline, and strong values.</p>
+
+    <p>My mother, <i><u>Paulyne Geneza</i></u>, was a devoted and hardworking nurse in the United States who provided for our family. Though she is no longer with us, her strength, sacrifice, and kindness continue to inspire me every day. May she rest in peace.</p>
+
+    <p>I now live in the peaceful community of San Jose, Occidental Mindoro, where I learned the importance of respect, simplicity, and hard work.</p>
+
+    <p>Today, I study at <i><u>OMSC – San Jose Campus</i></u> as a <i><u>Bachelor of Science in Information Technology</i></u> student. Every step I take brings me closer to becoming the best version of myself—driven by passion, purpose, and perseverance.</p>
+
+    <p>I enjoy writing stories— both fiction and non-fiction. I also play games such as Call of Duty: Mobile and Bloodstrike.</p>
+
+    <h2>If you need something :)</h2></b>
+
+    <p>Email: <a href="mailto:runningdemigod@gmail.com" class="contact-link">runningdemigod@gmail.com</a></p>
+    <p>Phone: <a href="tel:09665289564" class="contact-link">0966-528-9564</a></p>
+    <p>Address: <b>Doña Consuelo Subdivision, San Jose, Occidental Mindoro</b></p>
+</div>
+
+</body>
+</html>
